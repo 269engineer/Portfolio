@@ -1,7 +1,5 @@
 # Portfolio React (Vite)
 
-Portfolio responsive en français, conçu à partir des éléments de parcours déjà connus. **Les données LinkedIn n’ont pas encore été vérifiées.**
-
 ## Démarrage
 
 ```bash
