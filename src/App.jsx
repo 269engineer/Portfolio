@@ -224,7 +224,7 @@ function HeroSection() {
           <span className="status-dot" /> ISSA MOEVA AÏSSA
         </span>
         <h1>
-          Créer des solutions
+          Créons des solutions
           <br />
           <span>qui font la différence.</span>
         </h1>
