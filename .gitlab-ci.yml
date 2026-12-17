@@ -11,6 +11,6 @@ create-pages:
     - npm ci
     - npx vite build
   pages:
-    publish: dist
+    publish: public
   rules:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
