@@ -160,8 +160,6 @@ const img = {
   src: "../img/myphoto2.jpeg",
 };
 const text=[
-  "Je suis ISSA MOEVA AÏSSA",
-  "Ingénieur SI et Transformation Digitale",
   "Développeur Full Stack & Administrateur réseaux",
   "Passionné par l'IA, la Data et la cybersécurité",
   "Je transforme des idées en solution digitale innovante",
