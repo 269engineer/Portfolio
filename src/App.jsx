@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const profile = {
   name: 'ISSA MOEVA Aïssa',
@@ -156,7 +156,17 @@ const education = [
     date: 'Septembre 2018 - Juillet 2019',
   },
 ];
-
+const img = {
+  src: "../img/myphoto2.jpeg",
+};
+const text=[
+  "Je suis ISSA MOEVA AÏSSA",
+  "Ingénieur SI et Transformation Digitale",
+  "Développeur Full Stack & Administrateur réseaux",
+  "Passionné par l'IA, la Data et la cybersécurité",
+  "Je transforme des idées en solution digitale innovante",
+  "j'imagine, je conçois et je développe des solutions intélligentes"
+];
 const skillGroups = [
   {
     name: 'Développement',
@@ -192,7 +202,7 @@ function Header() {
   return (
     <header className="header">
       <a className="brand" href="#accueil" aria-label="Retour à l’accueil">
-        <span className="brand-mark">◈</span> PORTFOLIO<span className="brand-dot">.</span>
+        <span className="brand-mark">◈</span> ISSA MOEVA AÏSSA<span className="brand-dot">.</span>
       </a>
 
       <button
@@ -217,11 +227,34 @@ function Header() {
 }
 
 function HeroSection() {
+  const [texte, seTTexte]=useState("");
+  const [index, setIndex]=useState(0);
+  const [phrase, setPhrase]=useState(text[0]);
+
+  useEffect(()=>{
+    if(index < phrase.length){
+      const timer = setTimeout(()=>{
+        seTTexte(phrase.slice(0, index+1));
+        setIndex(index+1);
+      }, 100);
+      return()=>clearTimeout(timer);
+    }
+    const timer = setTimeout(()=>{
+      let nouvellePhrase;
+      do{
+        nouvellePhrase = text[Math.floor(Math.random()*text.length)];
+      } while(nouvellePhrase === phrase && text.length > 1);
+      setPhrase(nouvellePhrase);
+      seTTexte("");
+      setIndex(0);
+    }, 2000);
+    return()=>clearTimeout(timer);
+  }, [index, phrase]);
   return (
     <section className="hero section" id="accueil">
       <div className="hero-copy">
         <span className="eyebrow">
-          <span className="status-dot" /> ISSA MOEVA AÏSSA
+          <span className="status-dot" /> {texte}
         </span>
         <h1>
           Créons des solutions
@@ -271,10 +304,14 @@ function AboutSection() {
         </h2>
       </div>
       <div className="about-grid">
-        <p className="statement">
-          Technologie, innovation et <span>impact concret.</span>
-        </p>
-        <div className="about-body">
+        <div className="about-photo-frame">
+          <img className="about-photo" src={img.src} alt="Portrait d’Issa Moeva Aïssa" />
+        </div>
+        <div className="about-copy">
+          <p className="statement">
+            Technologie, innovation et <span>impact concret.</span>
+          </p>
+          <div className="about-body">
           <p>
             Je suis ingénieur en systèmes d’information et transformation digitale. Mon parcours couvre
             le développement web full stack, les infrastructures, les réseaux, l'IoT et la valorisation des
@@ -289,6 +326,7 @@ function AboutSection() {
             <span>Transformation digitale</span>
             <span>IoT & Data</span>
             <span>Cybersécurité</span>
+          </div>
           </div>
         </div>
       </div>
@@ -472,8 +510,33 @@ function Footer() {
       <span>
         © {new Date().getFullYear()} {profile.name}. Tous droits réservés.
       </span>
-      <a href="#accueil">Retour en haut ↑</a>
     </footer>
+  );
+}
+
+function BackToTopButton() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 120);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, []);
+
+  return (
+    <a
+      className={`back-to-top${visible ? ' is-visible' : ''}`}
+      href="#accueil"
+      aria-label="Retour en haut de page"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+    >
+      <span className="back-to-top-icon" aria-hidden="true">
+        <span className="back-to-top-arrow">↑</span>
+        <span className="back-to-top-code">&lt;/&gt;</span>
+      </span>
+    </a>
   );
 }
 
@@ -491,6 +554,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
+      <BackToTopButton />
     </div>
   );
 }
